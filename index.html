@@ -662,6 +662,10 @@
   </style>
 </head>
 <body>
+  <audio id="mainSong" preload="auto">
+    <source src="Qusad-Einy.m4a" type="audio/mp4">
+  </audio>
+
   <section class="gate" id="gate" aria-label="شاشة الدخول">
     <div class="gate-card">
       <div class="profile"><div class="profile-ring">M</div></div>
@@ -853,6 +857,8 @@
     const passwordForm = document.getElementById('passwordForm');
     const passwordInput = document.getElementById('password');
     const gateError = document.getElementById('gateError');
+    const mainSong = document.getElementById('mainSong');
+    const soundButton = document.getElementById('soundButton');
 
     passwordForm.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -860,6 +866,10 @@
         gate.classList.add('opened');
         gate.setAttribute('aria-hidden', 'true');
         passwordInput.blur();
+        mainSong.play().then(() => {
+          soundButton.textContent = 'Ⅱ';
+          soundButton.setAttribute('aria-label', 'إيقاف الأغنية');
+        }).catch(() => {});
         rainPetals(36);
       } else {
         gateError.textContent = 'الباسورد مش صح، حاولي تاني 🤍';
@@ -970,36 +980,27 @@
     }, { threshold: .35 });
     observer.observe(document.getElementById('poem'));
 
-    let audioContext;
-    let ambientNodes = [];
-    document.getElementById('soundButton').addEventListener('click', function () {
-      if (!audioContext) {
-        audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        const gain = audioContext.createGain();
-        gain.gain.value = .018;
-        gain.connect(audioContext.destination);
-        [220, 277.18, 329.63].forEach((frequency, index) => {
-          const oscillator = audioContext.createOscillator();
-          const voiceGain = audioContext.createGain();
-          oscillator.type = index === 0 ? 'sine' : 'triangle';
-          oscillator.frequency.value = frequency;
-          voiceGain.gain.value = index === 0 ? .7 : .25;
-          oscillator.connect(voiceGain).connect(gain);
-          oscillator.start();
-          ambientNodes.push(oscillator);
-        });
-        this.textContent = 'Ⅱ';
-        this.setAttribute('aria-label', 'إيقاف الموسيقى');
-        showToast('أُضيئت النوتة على هدوء');
-      } else if (audioContext.state === 'running') {
-        audioContext.suspend();
-        this.textContent = '♪';
-        this.setAttribute('aria-label', 'تشغيل الموسيقى');
+    soundButton.addEventListener('click', function () {
+      if (mainSong.paused) {
+        mainSong.play().then(() => {
+          this.textContent = 'Ⅱ';
+          this.setAttribute('aria-label', 'إيقاف الأغنية');
+        }).catch(() => {});
       } else {
-        audioContext.resume();
-        this.textContent = 'Ⅱ';
-        this.setAttribute('aria-label', 'إيقاف الموسيقى');
+        mainSong.pause();
+        this.textContent = '♪';
+        this.setAttribute('aria-label', 'تشغيل الأغنية');
       }
+    });
+
+    mainSong.addEventListener('play', () => {
+      soundButton.textContent = 'Ⅱ';
+      soundButton.setAttribute('aria-label', 'إيقاف الأغنية');
+    });
+
+    mainSong.addEventListener('pause', () => {
+      soundButton.textContent = '♪';
+      soundButton.setAttribute('aria-label', 'تشغيل الأغنية');
     });
 
     rainPetals(14);
