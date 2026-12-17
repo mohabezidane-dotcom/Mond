@@ -461,6 +461,174 @@
       75% { transform: translateX(-4px); }
     }
 
+    .chapter {
+      width: min(980px, 100%);
+    }
+    .section-kicker {
+      margin: 0 0 12px;
+      color: var(--pink);
+      font-size: 10px;
+      letter-spacing: .32em;
+      direction: ltr;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .chapter h2 {
+      margin: 0 auto 38px;
+      max-width: 720px;
+      font-family: "Cormorant Garamond", "Cairo", serif;
+      font-size: clamp(34px, 6vw, 70px);
+      line-height: 1.25;
+      text-align: center;
+    }
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      direction: rtl;
+    }
+    .archive-card {
+      min-height: 230px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(145deg, rgba(255,255,255,.06), rgba(255,255,255,.018));
+      backdrop-filter: blur(14px);
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+      transition: .45s cubic-bezier(.2,.8,.2,1);
+    }
+    .archive-card::before {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      left: -95px;
+      bottom: -110px;
+      border: 1px solid rgba(255,107,145,.22);
+      border-radius: 50%;
+      transition: .6s;
+    }
+    .archive-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255,107,145,.38);
+      background: linear-gradient(145deg, rgba(255,107,145,.11), rgba(255,255,255,.025));
+    }
+    .archive-card:hover::before { transform: scale(1.5); border-color: rgba(255,107,145,.38); }
+    .archive-card small { color: var(--pink); letter-spacing: .16em; direction: ltr; }
+    .archive-card p {
+      margin: 40px 0 0;
+      font-family: "Cormorant Garamond", "Cairo", serif;
+      font-size: clamp(20px, 2.2vw, 28px);
+      line-height: 1.75;
+    }
+
+    .letter-panel {
+      width: min(880px, 100%);
+      min-height: 520px;
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      padding: clamp(28px, 6vw, 70px);
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+      background-size: 38px 38px, 38px 38px, auto;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 40px 100px rgba(0,0,0,.32);
+    }
+    .letter-panel::after {
+      content: "M";
+      position: absolute;
+      left: -18px;
+      bottom: -80px;
+      color: rgba(255,255,255,.025);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 280px;
+    }
+    .letter-panel h2 {
+      margin: 0 0 28px;
+      color: var(--pink);
+      font-size: 13px;
+      letter-spacing: .22em;
+      direction: ltr;
+      text-transform: uppercase;
+    }
+    .letter-lines {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: clamp(16px, 2.2vw, 23px);
+      line-height: 2.15;
+      color: #ddd1d8;
+    }
+    .letter-lines strong { color: white; font-weight: 600; }
+    .secret-button {
+      position: relative;
+      z-index: 2;
+      margin-top: 32px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 100px;
+      padding: 13px 22px;
+      background: rgba(255,255,255,.055);
+      color: white;
+      font-family: inherit;
+      cursor: pointer;
+      transition: .35s;
+    }
+    .secret-button:hover { background: white; color: #170917; }
+    .secret-reveal {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      margin: 0;
+      color: var(--pink);
+      transition: .8s cubic-bezier(.2,.8,.2,1);
+      font-family: "Cormorant Garamond", "Cairo", serif;
+      font-size: clamp(22px, 3vw, 34px);
+      line-height: 1.7;
+    }
+    .secret-reveal.visible { max-height: 220px; opacity: 1; margin-top: 26px; }
+
+    .finale {
+      min-height: 86vh;
+      background:
+        radial-gradient(circle at 50% 65%, rgba(255,107,145,.08), transparent 22rem),
+        linear-gradient(180deg, transparent, rgba(0,0,0,.22));
+    }
+    .elegy {
+      width: min(820px, 100%);
+      text-align: center;
+      direction: rtl;
+    }
+    .elegy-mark {
+      color: rgba(255,255,255,.24);
+      font-size: 12px;
+      letter-spacing: .5em;
+      margin-bottom: 28px;
+    }
+    .elegy h2 {
+      margin: 0 0 38px;
+      font-family: "Cormorant Garamond", "Cairo", serif;
+      font-size: clamp(34px, 6vw, 66px);
+      line-height: 1.55;
+      font-weight: 400;
+    }
+    .elegy h2 em { color: var(--pink); font-style: normal; }
+    .elegy p {
+      margin: 0 auto;
+      max-width: 620px;
+      color: var(--muted);
+      line-height: 2.2;
+      font-size: clamp(15px, 2vw, 19px);
+    }
+
     @keyframes starDrift { to { background-position: 340px 340px, 0 0; } }
     @keyframes aurora { to { transform: rotate(18deg) scale(1.12); } }
     @keyframes floatOrb { to { transform: translate(30px, -55px) scale(1.12); } }
@@ -482,6 +650,9 @@
       .memory-card:nth-child(2):hover, .memory-card:nth-child(3):hover { transform: translateY(-10px); }
       .poem { font-size: 19px; line-height: 2.15; }
       .rose-mark { font-size: 58px; width: 84px; height: 84px; }
+      .archive-grid { grid-template-columns: 1fr; }
+      .archive-card { min-height: 190px; }
+      .letter-panel { min-height: 480px; }
       footer { min-height: 80vh; }
     }
 
@@ -532,7 +703,7 @@
           <div class="card-copy">
             <small>01 · YOUR LIGHT</small>
             <h3>ضوءك في غيومي</h3>
-            <p>ومتى ما اختلَف الطريق، يعثر قلبي عليك أولًا.</p>
+            <p>مهما اختلَف الطريق، كان القلب يعرف طريقه إليكِ قبل العين.</p>
           </div>
         </article>
         <article class="memory-card" data-message="حتى البُعد لا يخفّف شيئًا مما أحمل لك">
@@ -540,7 +711,7 @@
           <div class="card-copy">
             <small>02 · MY MOON</small>
             <h3>قمرٌ يسكن قلبي</h3>
-            <p>أنتِ المسافة الآمنة التي يحن إليها القلب دومًا.</p>
+            <p>أنتِ المسافة الآمنة التي يجن إليها القلب حين يضيق العالم.</p>
           </div>
         </article>
         <article class="memory-card" data-message="شكرًا لأنك كنتِ حلمًا جميلًا حين صعبت الأيام">
@@ -548,7 +719,31 @@
           <div class="card-copy">
             <small>03 · A ROSE</small>
             <h3>وردٌ لا يذبل</h3>
-            <p>ولكِ منّي كلمة لا تنتهي، وحنين لا يعرف الخجل.</p>
+            <p>ولو ذبل كل شيء حولنا، سيبقى وردكِ في ذاكرة القلب أخضرًا.</p>
+          </div>
+        </article>
+        <article class="memory-card" data-message="كنتِ وقتًا من حياتي لن يتكرر">
+          <div class="card-art"><div class="card-symbol">⌛</div></div>
+          <div class="card-copy">
+            <small>04 · WHAT REMAINED</small>
+            <h3>بعضُ الأسماء تختارنا</h3>
+            <p>لن نختلف على الذكرى، بل نبتسم لها من مكانين مختلفين.</p>
+          </div>
+        </article>
+        <article class="memory-card" data-message="الحب الحقيقي لا يطلب بقاءً؛ يكفيه صدق الود">
+          <div class="card-art"><div class="card-symbol">🕊️</div></div>
+          <div class="card-copy">
+            <small>05 · FORGIVENESS</small>
+            <h3>سلامٌ لا يخونكِ</h3>
+            <p>لن أرفع صوتي على الفراق، ولا سأحمل إليكِ حزنًا أكبر من حزننا.</p>
+          </div>
+        </article>
+        <article class="memory-card" data-message="أُحبكِ بصمتٍ، وأدعو لكِ بصوتٍ لن تسمعيه">
+          <div class="card-art"><div class="card-symbol">☆</div></div>
+          <div class="card-copy">
+            <small>06 · ALWAYS</small>
+            <h3>نجمةٌ تحتفظ بالاسم</h3>
+            <p>لو نامت السموات، بقي اسم Mawada آخر نورٍ في السماء.</p>
           </div>
         </article>
       </div>
@@ -562,10 +757,10 @@
           <br><strong>وعشان تبقي عارفة، مهما حصل ومهما اتغيرت الأسماء والظروف، إنك كنتي وهتفضلي حتة تقيلة ومهمة أوي في قلبي.</strong>
         </p>
         <p class="poem">
-          <span class="poem-line">أحببتُكِ لا كضحكةٍ عابرة، بل كضوءٍ</span>
-          <span class="poem-line">يعيدُ للمعنى كلّ معنىٍ خفيّ</span>
-          <span class="poem-line">لو كان حُسنكِ أمنيةً فسأنام على</span>
-          <span class="poem-line accent">نجمةٍ وأحلم بكِ طويلًا.</span>
+          <span class="poem-line">كنتِ كأنّ الربيع دخل القلب من بابٍ ضيقٍ</span>
+          <span class="poem-line">فأطلَقنا سِحابَ ضحكٍ فوق أيامنا</span>
+          <span class="poem-line">ولو مشينا الآن في طريقين لا يشبهان،</span>
+          <span class="poem-line accent">فذكراكِ تمرّ في صدري كقمرٍ راحلٍ.</span>
         </p>
         <div class="final-actions">
           <button class="round-action" id="roseRain" aria-label="مطر ورد">❀</button>
@@ -575,13 +770,75 @@
       </div>
     </section>
 
+    <section class="screen" id="archive">
+      <div class="chapter">
+        <p class="section-kicker">The poetry of what remained</p>
+        <h2>كتبوا الحزن بلسانٍ واحد، لكننا كُنا أصدقَ من الحروف</h2>
+        <div class="archive-grid">
+          <article class="archive-card" data-message="ليس الغياب موتًا، لكنه يمشي في كل مكان بلا وجه">
+            <small>01 · GHAYAB</small>
+            <p>وأنا لو قلت إنّي نسيتُ، كانت الذكرى أكذبَ مني.</p>
+          </article>
+          <article class="archive-card" data-message="ما أحتاجه ليس أن تعودي؛ يكفيني أن تكوني بخير">
+            <small>02 · WISH</small>
+            <p>أتمنى لكِ طريقًا مطمئنًا، حتى لو كان بعيدًا عن يدي.</p>
+          </article>
+          <article class="archive-card" data-message="بعض النجاحات تحتاج أن نترك الطريق لحاله">
+            <small>03 · SILENCE</small>
+            <p>الصمت لا يعني أن القلب فارغ، بعض الحزن يحتاج بابًا لا أحد يفتحه.</p>
+          </article>
+          <article class="archive-card" data-message="كان الحب حقيقيًا؛ حتى لو انتهى">
+            <small>04 · TRUTH</small>
+            <p>لا يشترط أن يبقى البحرُ للأمواج كي نعرف أن عُمرنا كان مدًا.</p>
+          </article>
+          <article class="archive-card" data-message="أُحبّكِ بأخلاق النور؛ لا بالظلم ولا بالإلحاح">
+            <small>05 · RESPECT</small>
+            <p>أنتِ حرّة في اختياراتكِ، وقلبي حرّ في أن يدعو لكِ دومًا بالخير.</p>
+          </article>
+          <article class="archive-card" data-message="سأحمل الأسماء التي كانت جميلة، وأترك الحنين يهدأ">
+            <small>06 · MAWADA</small>
+            <p>بقي اسمكِ نجمةً لا تضيء للعيون، بل تتبع القلب إلى آخر الطريق.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="letter">
+      <div class="letter-panel">
+        <h2>A letter that did not ask to be answered</h2>
+        <p class="letter-lines">
+          عارف إن يمكن القول لا يغيّر الظرف، ولا يملك من الزمن عشر دقيقة،
+          لكني أردت أن يبقى شيء صادق بيننا يشبهنا، لا يشبه الخلاف ولا العتاب.
+          <br><br>
+          <strong>إن كان حبنا انتهى، فسأحفظ عظمة البداية؛ وإن كان الطريق انقسم، فسأحمل لاسمكِ سلامًا لا يحتاج مبررًا.</strong>
+        </p>
+        <button class="secret-button" id="secretButton">افتحي السطر الأخير ✦</button>
+        <p class="secret-reveal" id="secretReveal">هكذا تنتهي الحكايات الجميلة: لا بجمود الوداع، بل بهدوء القلب الذي يعلم أن ما كان صادقًا لا يضيع.</p>
+      </div>
+    </section>
+
+    <section class="screen finale" id="sadFinal">
+      <div class="elegy">
+        <div class="elegy-mark">THE LAST PAGE · MAWADA</div>
+        <h2>
+          كُتبَ اسمكِ على القلب،<br>
+          لكنّ المسافة <em>حكتْ الباقي.</em>
+        </h2>
+        <p>
+          لن أطلبكِ من القدر أكثر مما سمح، ولن أحملكِ ذنبًا لم تصنعيه.
+          سأبقى شاكرًا لأننا التقينا، وحزينًا لأننا افترقنا،
+          ومؤمنًا أن أجمل الحب لا دائمًا يعلن أنه يستمر… أحيانًا يهدأ، ثم يحرس.
+        </p>
+      </div>
+    </section>
+
     <footer id="final">
       <div>
         <div class="rose-mark">🤍</div>
         <blockquote class="final-quote">
-          أبليتني بالعشق ثم هجرتني<br>
+          أبليتني بالعشق ثم هجرتني ..<br>
           وتركتَ قلبي في الظلامِ رهينِي<br>
-          أوقدتَ ناراً في فؤادي ثمّ لم<br>
+          أوقدتَ ناراً في فؤادي ثمّ لم ..<br>
           تُبقِ الرمادَ ولا حنانَ مُعينِ
         </blockquote>
         <div class="signature">Designed by<strong>MOHAB</strong></div>
@@ -633,6 +890,24 @@
         showToast(card.dataset.message);
         rainPetals(10);
       });
+    });
+
+    document.querySelectorAll('.archive-card').forEach(card => {
+      card.addEventListener('click', () => {
+        showToast(card.dataset.message);
+        for (let i = 0; i < 12; i++) {
+          const rect = card.getBoundingClientRect();
+          createSpark(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        }
+      });
+    });
+
+    document.getElementById('secretButton').addEventListener('click', function () {
+      document.getElementById('secretReveal').classList.toggle('visible');
+      this.textContent = document.getElementById('secretReveal').classList.contains('visible')
+        ? 'أغلقي السطر الأخير ✦'
+        : 'افتحي السطر الأخير ✦';
+      rainPetals(18);
     });
 
     document.getElementById('roseRain').addEventListener('click', () => {
