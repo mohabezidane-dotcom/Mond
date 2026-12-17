@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#09050f">
-  <title>NO LIFE WITHOUT YOU — MOODA</title>
+  <title>NO LIFE WITHOUT YOU — Mawada</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤍</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -271,6 +271,14 @@
       position: relative;
       text-align: center;
     }
+    .truth {
+      max-width: 760px;
+      margin: 0 auto 34px;
+      color: var(--muted);
+      font-size: clamp(15px, 2vw, 20px);
+      line-height: 2.2;
+    }
+    .truth strong { color: var(--pink); font-weight: 600; }
     .rose-mark {
       width: 110px;
       height: 110px;
@@ -339,6 +347,120 @@
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+    .gate {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      direction: rtl;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(255,107,145,.12), transparent 18rem),
+        radial-gradient(circle at 15% 85%, rgba(157,117,255,.12), transparent 24rem),
+        #09050f;
+      transition: opacity .9s ease, visibility .9s ease, transform .9s cubic-bezier(.2,.8,.2,1);
+    }
+    .gate.opened {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+    .gate-card {
+      width: min(390px, 100%);
+      text-align: center;
+    }
+    .profile {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 24px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 55%, rgba(255,255,255,.12), transparent 38%),
+        linear-gradient(145deg, rgba(255,107,145,.25), rgba(157,117,255,.12));
+      box-shadow: 0 24px 70px rgba(0,0,0,.35), inset 0 0 30px rgba(255,255,255,.04);
+      animation: breathe 4s ease-in-out infinite;
+    }
+    .profile-ring {
+      width: 82px;
+      height: 82px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 50%;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 46px;
+      color: var(--pink);
+    }
+    .gate h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 600;
+      direction: ltr;
+      letter-spacing: .12em;
+    }
+    .gate-sub {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .08em;
+    }
+    .password-row {
+      position: relative;
+      direction: ltr;
+    }
+    .password-row input {
+      width: 100%;
+      height: 58px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 100px;
+      outline: none;
+      background: rgba(255,255,255,.055);
+      color: white;
+      text-align: center;
+      font-family: "Cairo", sans-serif;
+      font-size: 14px;
+      letter-spacing: .18em;
+      backdrop-filter: blur(16px);
+      transition: .3s;
+    }
+    .password-row input:focus {
+      border-color: rgba(255,107,145,.62);
+      box-shadow: 0 0 0 4px rgba(255,107,145,.07);
+    }
+    .password-row input::placeholder { color: rgba(255,255,255,.42); letter-spacing: .08em; }
+    .password-row button {
+      position: absolute;
+      left: 7px;
+      top: 7px;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--rose);
+      color: white;
+      cursor: pointer;
+      font-size: 18px;
+      transition: .3s;
+    }
+    .password-row button:hover { transform: scale(1.06); box-shadow: 0 8px 25px rgba(255,107,145,.28); }
+    .gate-error {
+      min-height: 22px;
+      margin: 12px 0 0;
+      color: #ff9ab6;
+      font-size: 12px;
+    }
+    .gate.shake .gate-card { animation: gateShake .45s ease; }
+    @keyframes gateShake {
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-4px); }
+    }
+
     @keyframes starDrift { to { background-position: 340px 340px, 0 0; } }
     @keyframes aurora { to { transform: rotate(18deg) scale(1.12); } }
     @keyframes floatOrb { to { transform: translate(30px, -55px) scale(1.12); } }
@@ -369,13 +491,26 @@
   </style>
 </head>
 <body>
+  <section class="gate" id="gate" aria-label="شاشة الدخول">
+    <div class="gate-card">
+      <div class="profile"><div class="profile-ring">M</div></div>
+      <h2>Mawada</h2>
+      <p class="gate-sub">عالم خاص لكِ وحدكِ</p>
+      <form class="password-row" id="passwordForm">
+        <input id="password" type="password" inputmode="text" autocomplete="off" placeholder="Password" aria-label="كلمة المرور">
+        <button type="submit" aria-label="دخول">→</button>
+      </form>
+      <p class="gate-error" id="gateError"></p>
+    </div>
+  </section>
+
   <div id="particles"></div>
   <div id="petals"></div>
   <div class="orb one"></div>
   <div class="orb two"></div>
 
   <header class="topbar">
-    <div class="brand">For <b>MOODA</b> · 2026</div>
+    <div class="brand">For <b>Mawada</b> · 2026</div>
     <button class="sound" id="soundButton" aria-label="تشغيل الموسيقى">♪</button>
   </header>
 
@@ -384,7 +519,7 @@
       <div>
         <p class="eyebrow">A little universe made for you</p>
         <h1>NO LIFE<span>WITHOUT YOU</span></h1>
-        <p class="hero-sub">لو أُسدل الليل ستارَه، يبقى اسمك هو النور الذي يعرف قلبي طريقه إليه.</p>
+        <p class="hero-sub">عارف إن إحنا سيبنا بعض، وعارف إن يمكن ده الكلام اللي المفروض يقف عنده أي حاجة، بس الحقيقة إن في حاجات مش بتعرف تقف بمجرد إن الطريق يتقسم اتنين.</p>
         <button class="open-button" id="openStory">افتحي العالم <span dir="ltr">✦</span></button>
       </div>
       <div class="scroll-note">Scroll</div>
@@ -422,6 +557,10 @@
     <section class="screen" id="poem">
       <div class="poem-wrap">
         <div class="rose-mark">🌹</div>
+        <p class="truth">
+          أنا ماعملتش الكلام ده عشان أضغط عليكي أو أرجعك غصب عن ظروفك أو إحساسك، أنا عملته عشان دي الطريقة اللي بعرف أقول بيها اللي جوايا بصدق.
+          <br><strong>وعشان تبقي عارفة، مهما حصل ومهما اتغيرت الأسماء والظروف، إنك كنتي وهتفضلي حتة تقيلة ومهمة أوي في قلبي.</strong>
+        </p>
         <p class="poem">
           <span class="poem-line">أحببتُكِ لا كضحكةٍ عابرة، بل كضوءٍ</span>
           <span class="poem-line">يعيدُ للمعنى كلّ معنىٍ خفيّ</span>
@@ -453,6 +592,27 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const gate = document.getElementById('gate');
+    const passwordForm = document.getElementById('passwordForm');
+    const passwordInput = document.getElementById('password');
+    const gateError = document.getElementById('gateError');
+
+    passwordForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (passwordInput.value === 'Mond') {
+        gate.classList.add('opened');
+        gate.setAttribute('aria-hidden', 'true');
+        passwordInput.blur();
+        rainPetals(36);
+      } else {
+        gateError.textContent = 'الباسورد مش صح، حاولي تاني 🤍';
+        gate.classList.remove('shake');
+        void gate.offsetWidth;
+        gate.classList.add('shake');
+        passwordInput.select();
+      }
+    });
+
     const toast = document.getElementById('toast');
     let toastTimer;
 
